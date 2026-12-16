@@ -25,7 +25,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Attack1",
+                    "name": "Attack",
                     "type": "Button",
                     "id": "6a696baf-b000-4cc6-b444-c52e427891c6",
                     "expectedControlType": "",
@@ -34,7 +34,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Attack2",
+                    "name": "Magic",
                     "type": "Button",
                     "id": "ad6545f0-2898-468c-9384-96680cf3bb1e",
                     "expectedControlType": "",
@@ -54,26 +54,37 @@
             ],
             "bindings": [
                 {
-                    "name": "",
-                    "id": "13911c46-ab0d-4188-b5b8-aee4310a4713",
+                    "name": "1D Axis",
+                    "id": "d24015de-b3e4-4e94-bb40-7f316e80a7ce",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "9859d1ad-4211-455f-b755-e5f4e96ad381",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
-                    "isPartOfComposite": false
+                    "isPartOfComposite": true
                 },
                 {
-                    "name": "",
-                    "id": "e81d2733-071a-46d9-acc7-ffae9c3e034a",
+                    "name": "positive",
+                    "id": "248dfd1c-f095-4f6f-8ecb-271f0a4b0110",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
                     "isComposite": false,
-                    "isPartOfComposite": false
+                    "isPartOfComposite": true
                 },
                 {
                     "name": "",
@@ -93,7 +104,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Attack1",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -104,7 +115,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Attack2",
+                    "action": "Magic",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
