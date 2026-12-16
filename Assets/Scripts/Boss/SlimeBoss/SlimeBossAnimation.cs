@@ -25,14 +25,12 @@ public class SlimeBossAnimation : MonoBehaviour
         slimeBossBehavior.OnPlayAction += PlayAction;
         slimeBossBehavior.OnActionEnd += BackToNormal;
         health.OnHurt += PlayHurtAction;
-        health.OnDefeat += PlayDefeatAction;
     }
     private void OnDisable()
     {
         slimeBossBehavior.OnPlayAction -= PlayAction;
         slimeBossBehavior.OnActionEnd -= BackToNormal;
         health.OnHurt -= PlayHurtAction;
-        health.OnDefeat -= PlayDefeatAction;
     }
     private void PlayAction(string animation)
     {
@@ -45,10 +43,6 @@ public class SlimeBossAnimation : MonoBehaviour
     private void PlayHurtAction()
     {
         BodyColorChange().Forget();
-    }
-    private void PlayDefeatAction()
-    {
-        
     }
     private async UniTask BodyColorChange()
     {

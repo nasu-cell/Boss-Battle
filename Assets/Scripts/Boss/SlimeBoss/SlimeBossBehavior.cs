@@ -6,32 +6,232 @@ using UnityEngine;
 
 public class SlimeBossBehavior : MonoBehaviour
 {
-    public enum State {Normal, Move, Stomp, Spit, Split, Hurt, Defeat }
+    public enum State { Normal, Move, Stomp, Spit, Split, Hurt, Defeat }
     public event Action<string> OnPlayAction;
     public event Action OnActionEnd;
 
     [SerializeField]
+    private Transform player;
+
+    [SerializeField]
     private SlimeBossData slimeBossData;
+    [SerializeField]
+    private SlimeBossHealth health;
+    [SerializeField]
+    private GameObject shockwaveObject;
+
+    [SerializeField]
+    private Transform leftShockwavePoint;
+    [SerializeField]
+    private Transform rightShockwavePoint;
+
+    [SerializeField]
+    private GameObject spitBulletObject;
+
+    [SerializeField]
+    private Transform spitPoint;
+
+    [SerializeField]
     private Rigidbody2D rb;
     private State state = State.Normal;
+    private bool isGround = true;
     private CancellationTokenSource actionCts;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-        
+        health.OnDefeat += DefeatAction;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        health.OnDefeat -= DefeatAction;
     }
-    public async UniTask Defeat()
+    public async UniTask Hop()
     {
-        if(state == State.Defeat)
+        if (state != State.Normal || !isGround)
         {
             return;
         }
+
+        actionCts = CtsReset(actionCts);
+
+        state = State.Move;
+        int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
+        transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
+
+        OnPlayAction?.Invoke("Boss_Hop");
+        bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.chargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        rb.linearVelocityX = slimeBossData.moveSpeed * direction;
+        rb.linearVelocityY = slimeBossData.jumpPower;
+        isGround = false;
+        OnPlayAction?.Invoke("Boss_Rise");
+        canceled = await UniTask.WaitUntil(() => rb.linearVelocityY <= 0, cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        OnPlayAction?.Invoke("Boss_Fall");
+        canceled = await UniTask.WaitUntil(() => isGround, cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        OnPlayAction?.Invoke("Boss_Land");
+        rb.linearVelocityX = 0;
+        canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.landTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        state = State.Normal;
+        OnActionEnd?.Invoke();
+
+    }
+
+    public async UniTask Stomp()
+    {
+        if (state != State.Normal || !isGround)
+        {
+            return;
+        }
+
+        actionCts = CtsReset(actionCts);
+
+        state = State.Stomp;
+        OnPlayAction?.Invoke("Boss_StompCharge");
+        bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.stompChargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        rb.linearVelocityY = slimeBossData.stompUpSpeed;
+        isGround = false;
+        OnPlayAction?.Invoke("Boss_Rise");
+        canceled = await UniTask.WaitUntil(() => rb.linearVelocityY <= 0, cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+        rb.gravityScale = 0;
+        float chaseSpeed = (player.position.x - transform.position.x) / slimeBossData.stompStopTime;
+        rb.linearVelocityX = chaseSpeed;
+        canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.stompStopTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            rb.gravityScale = slimeBossData.gravity;
+            return;
+        }
+
+        rb.gravityScale = slimeBossData.gravity;
+        rb.linearVelocityX = 0;
+        rb.linearVelocityY = slimeBossData.stompDownSpeed;
+        OnPlayAction?.Invoke("Boss_StompFall");
+        canceled = await UniTask.WaitUntil(() => isGround, cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        rb.linearVelocityY = 0;
+        OnPlayAction?.Invoke("Boss_StompLand");
+        Shockwave leftShockwave = Instantiate(shockwaveObject, leftShockwavePoint.position, shockwaveObject.transform.rotation).GetComponent<Shockwave>();
+        Shockwave rightShockwave = Instantiate(shockwaveObject, rightShockwavePoint.position, shockwaveObject.transform.rotation).GetComponent<Shockwave>();
+        leftShockwave.SetStatus(slimeBossData.shockwaveSpeed, -transform.localScale.x, slimeBossData.shockwaveDamage, slimeBossData.shockwaveLifeSpan);
+        rightShockwave.SetStatus(slimeBossData.shockwaveSpeed, transform.localScale.x, slimeBossData.shockwaveDamage, slimeBossData.shockwaveLifeSpan);
+        canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.stompLandTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        state = State.Normal;
+        OnActionEnd?.Invoke();
+
+    }
+    public async UniTask Spit()
+    {
+        if (state != State.Normal || !isGround)
+        {
+            return;
+        }
+
+        actionCts = CtsReset(actionCts);
+
+        state = State.Spit;
+        int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
+        transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
+        bool canceled;
+        for (int i = 0; i < slimeBossData.spitCount; i++)
+        {
+            OnPlayAction?.Invoke("Boss_SpitCharge");
+            canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.spitChargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+            if (canceled)
+            {
+                return;
+            }
+
+            OnPlayAction?.Invoke("Boss_SpitShot");
+            float speedX = UnityEngine.Random.Range(slimeBossData.spitMinSpeedX, slimeBossData.spitMaxSpeedX);
+            float speedY = UnityEngine.Random.Range(slimeBossData.spitMinSpeedY, slimeBossData.spitMaxSpeedY);
+            SpitBullet spitBullet = Instantiate(spitBulletObject, spitPoint.position, spitBulletObject.transform.rotation).GetComponent<SpitBullet>();
+            spitBullet.SetStatus(speedX, speedY, direction, slimeBossData.spitDamage, slimeBossData.spitLifeSpan);
+            canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.spitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+            if (canceled)
+            {
+                return;
+            }
+        }
+
+        canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.spitWaitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        state = State.Normal;
+        OnActionEnd?.Invoke();
+    }
+    public void DefeatAction()
+    {
+        Defeat().Forget();
+    }
+
+    public async UniTask Defeat()
+    {
+        if (state == State.Defeat)
+        {
+            return;
+        }
+
+        actionCts = CtsReset(actionCts);
+
+        state = State.Defeat;
+        rb.linearVelocityX = 0;
+        rb.linearVelocityY = 0;
+
+        OnPlayAction?.Invoke("Boss_Defeat0");
+        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.firstTime), cancellationToken: actionCts.Token);
+        OnPlayAction?.Invoke("Boss_Defeat1");
+        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.lastTime), cancellationToken: actionCts.Token);
 
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)
@@ -39,5 +239,27 @@ public class SlimeBossBehavior : MonoBehaviour
         cts?.Cancel();
         cts?.Dispose();
         return CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGround = true;
+        }
+
+        if (collision.gameObject.TryGetComponent(out IDamageable damageable) && state != State.Defeat)
+        {
+            damageable.TakeDamage(slimeBossData.damage);
+        }
+    }
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if(state != State.Defeat)
+        {
+            if (collision.gameObject.TryGetComponent(out IDamageable damageable))
+            {
+                damageable.TakeDamage(slimeBossData.damage);
+            }
+        }
     }
 }
