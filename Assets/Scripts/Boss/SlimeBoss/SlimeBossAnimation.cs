@@ -20,10 +20,6 @@ public class SlimeBossAnimation : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private CancellationTokenSource flashCts;
 
-    void Start()
-    {
-        
-    }
     private void OnEnable()
     {
         slimeBossBehavior.OnPlayAction += PlayAction;
@@ -38,22 +34,21 @@ public class SlimeBossAnimation : MonoBehaviour
         health.OnHurt -= PlayHurtAction;
         health.OnDefeat -= PlayDefeatAction;
     }
-
-    void Update()
-    {
-        
-    }
     private void PlayAction(string animation)
     {
-        animator.Play(animation, 0, 0f); ;
+        animator.Play(animation, 0, 0f); 
     }
     private void BackToNormal()
     {
-
+        animator.Play("Boss_Idle", 0, 0f);
     }
     private void PlayHurtAction()
     {
         BodyColorChange().Forget();
+    }
+    private void PlayDefeatAction()
+    {
+        
     }
     private async UniTask BodyColorChange()
     {
@@ -62,11 +57,7 @@ public class SlimeBossAnimation : MonoBehaviour
         flashCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
 
         spriteRenderer.color = Color.red;
-        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.hurtTime), cancellationToken: flashCts.Token);
+        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.flashTime), cancellationToken: flashCts.Token);
         spriteRenderer.color = Color.white;
-    }
-    private void PlayDefeatAction()
-    {
-
     }
 }

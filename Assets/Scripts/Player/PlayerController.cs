@@ -17,6 +17,15 @@ public class PlayerController : MonoBehaviour
     private PlayerHealth playerHealth;
 
     [SerializeField]
+    private BoxCollider2D swordHitBox;
+
+    [SerializeField]
+    private GameObject bullet;
+
+    [SerializeField]
+    private Transform magicSpawnPoint;
+
+    [SerializeField]
     private Rigidbody2D rb;
     private State state = State.Normal;
     private float move;
@@ -91,6 +100,7 @@ public class PlayerController : MonoBehaviour
 
         if (canceled)
         {
+            AttackEndEvent();
             return;
         }
 
@@ -117,6 +127,8 @@ public class PlayerController : MonoBehaviour
         }
 
         OnPlayAction?.Invoke("Player_MagicRelease");
+        MagicBullet magicBullet = Instantiate(bullet, magicSpawnPoint.position, transform.rotation).GetComponent<MagicBullet>();
+        magicBullet.SetMove(playerData, facing);
         canceld = await UniTask.Delay(TimeSpan.FromSeconds(playerData.magicReleaseTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceld)
@@ -194,6 +206,15 @@ public class PlayerController : MonoBehaviour
         isInvincible = false;
 
     }
+    public void AttackStartEvent()
+    {
+        swordHitBox.enabled = true;
+    }
+    public void AttackEndEvent()
+    {
+        swordHitBox.enabled = false;
+    }
+
     private void HurtEvent()
     {
         Hurt().Forget();

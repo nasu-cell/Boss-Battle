@@ -12,11 +12,15 @@ public class PlayerData : ScriptableObject
 
     [Header("剣")]
     public float attackTime = 0.5f;       // 剣を振っている間（動けない時間）
+    public float attackDamage = 10; // 剣のダメージ
 
     [Header("魔法")]
     public float magicChargeTime = 0.4f;  // ため
     public float magicReleaseTime = 0.25f;   // 放ったあとの硬直
-    public float bulletSpeed = 8f;
+    public float bulletSpeed = 8f; //魔法の速度
+    public float bulletDamage = 5f; //魔法のダメージ
+    public float lifeSpan = 3f; // 魔法の持続時間
+    public Vector3 effectOffset; //エフェクトの発生位置
 
     [Header("回避")]
     public float dodgeTime = 0.3f;        // ダッシュしている時間

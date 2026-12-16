@@ -13,5 +13,5 @@ public class SlimeBossData : ScriptableObject
 
 
     [Header("被ダメージ")]
-    public float hurtTime = 0.1f;         //色が変わる時間
+    public float flashTime = 0.1f;         //色が変わる時間
 }
