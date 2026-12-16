@@ -1,5 +1,8 @@
+using Cysharp.Threading.Tasks;
 using System;
+using System.Threading;
 using UnityEngine;
+
 
 public class SlimeBossBehavior : MonoBehaviour
 {
@@ -11,6 +14,7 @@ public class SlimeBossBehavior : MonoBehaviour
     private SlimeBossData slimeBossData;
     private Rigidbody2D rb;
     private State state = State.Normal;
+    private CancellationTokenSource actionCts;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,5 +25,19 @@ public class SlimeBossBehavior : MonoBehaviour
     void Update()
     {
         
+    }
+    public async UniTask Defeat()
+    {
+        if(state == State.Defeat)
+        {
+            return;
+        }
+
+    }
+    private CancellationTokenSource CtsReset(CancellationTokenSource cts)
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+        return CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
     }
 }

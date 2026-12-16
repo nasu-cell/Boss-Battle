@@ -12,14 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9686c46800232c145b38b22906ae424f, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
+  maxHP: 100
   moveSpeed: 5
   jumpPower: 7
   attackTime: 0.5
+  attackDamage: 10
   magicChargeTime: 0.4
   magicReleaseTime: 0.25
   bulletSpeed: 8
+  bulletDamage: 5
+  lifeSpan: 3
+  effectOffset: {x: 1, y: 0, z: 0}
   dodgeTime: 0.3
   dodgeSpeed: 12
   dodgeCooldown: 0.5
+  hurtSpeed: 3
   hurtTime: 0.4
   invincibleTime: 1
