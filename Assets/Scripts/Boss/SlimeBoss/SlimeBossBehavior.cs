@@ -54,7 +54,7 @@ public class SlimeBossBehavior : MonoBehaviour
     {
         health.OnDefeat -= DefeatAction;
     }
-    public async UniTask Hop()
+    public async UniTask Hop(int direction)
     {
         if (state != State.Normal || !isGround)
         {
@@ -64,7 +64,6 @@ public class SlimeBossBehavior : MonoBehaviour
         actionCts = CtsReset(actionCts);
 
         state = State.Move;
-        int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
         transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
 
         OnPlayAction?.Invoke("Boss_Hop");

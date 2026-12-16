@@ -30,9 +30,11 @@ public class PlayerController : MonoBehaviour
     private State state = State.Normal;
     private float move;
     private bool isGround = true;
+    private bool isMagicUsed = false;
     private bool isDodge = false;
     private int facing = 1;
     private CancellationTokenSource actionCts;
+    private CancellationTokenSource magicCts;
     private CancellationTokenSource dodgeCts;
     private CancellationTokenSource hurtCts;
     private bool isInvincible = false;
@@ -96,6 +98,8 @@ public class PlayerController : MonoBehaviour
 
         state = State.Attack;
         OnPlayAction?.Invoke("Player_Attack");
+        rb.linearVelocityX = 0;
+
         bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.attackTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -110,7 +114,7 @@ public class PlayerController : MonoBehaviour
     }
     public async UniTask Magic()
     {
-        if (state != State.Normal)
+        if (state != State.Normal || isMagicUsed)
         {
             return;
         }
@@ -119,16 +123,21 @@ public class PlayerController : MonoBehaviour
 
         state = State.Magic;
         OnPlayAction?.Invoke("Player_MagicCharge");
+        isMagicUsed = true;
+        rb.linearVelocityX = 0;
+
         bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.magicChargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
         {
+            isMagicUsed = false;
             return;
         }
 
         OnPlayAction?.Invoke("Player_MagicRelease");
         MagicBullet magicBullet = Instantiate(bullet, magicSpawnPoint.position, transform.rotation).GetComponent<MagicBullet>();
         magicBullet.SetMove(playerData, facing);
+        MagicCoolTime().Forget();
         canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.magicReleaseTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -138,6 +147,18 @@ public class PlayerController : MonoBehaviour
 
         state = State.Normal;
         OnActionEnd?.Invoke();
+    }
+    private async UniTask MagicCoolTime()
+    {
+        magicCts = CtsReset(magicCts);
+        bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.magicCooldown), cancellationToken: magicCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        isMagicUsed = false;
 
     }
     public async UniTask Dodge()
@@ -150,6 +171,7 @@ public class PlayerController : MonoBehaviour
         actionCts = CtsReset(actionCts);
 
         state = State.Dodge;
+        gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
         isDodge = true;
         OnPlayAction?.Invoke("Player_Dodge");
         rb.linearVelocityX = facing * playerData.dodgeSpeed;
@@ -164,6 +186,7 @@ public class PlayerController : MonoBehaviour
         dodgeCts = CtsReset(dodgeCts);
 
         state = State.Normal;
+        gameObject.layer = LayerMask.NameToLayer("Player");
         OnActionEnd?.Invoke();
         canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.dodgeCooldown), cancellationToken: dodgeCts.Token).SuppressCancellationThrow();
 
@@ -185,6 +208,7 @@ public class PlayerController : MonoBehaviour
         actionCts = CtsReset(actionCts);
 
         state = State.Hurt;
+        gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
         OnPlayAction?.Invoke("Player_Hurt");
         isInvincible = true;
         rb.linearVelocityX = -facing * playerData.hurtSpeed;
@@ -202,7 +226,8 @@ public class PlayerController : MonoBehaviour
         hurtCts = CtsReset(hurtCts);
 
         await UniTask.Delay(TimeSpan.FromSeconds(playerData.invincibleTime), cancellationToken: hurtCts.Token).SuppressCancellationThrow();
-        
+
+        gameObject.layer = LayerMask.NameToLayer("Player");
         isInvincible = false;
 
     }

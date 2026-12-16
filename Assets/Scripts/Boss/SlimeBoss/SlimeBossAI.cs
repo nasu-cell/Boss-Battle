@@ -8,6 +8,14 @@ public class SlimeBossAI : MonoBehaviour
     private enum SlimeAction {Hop, Stomp, Split, Spit}
 
     [SerializeField]
+    private Transform player;
+
+    [SerializeField]
+    private Transform leftLimit;
+    [SerializeField]
+    private Transform rightLimit;
+
+    [SerializeField]
     private SlimeBossData slimeBossData;
 
     [SerializeField]
@@ -17,10 +25,14 @@ public class SlimeBossAI : MonoBehaviour
     private SlimeBossHealth health;
 
     private CancellationTokenSource thinkCts;
+    private int hopCount = 0;
+    private int hopRequiredCount;
+    private SlimeAction lastAction;
     private SlimeAction action;
 
     void Start()
     {
+        hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
         Think().Forget();
     }
     private void OnEnable()
@@ -48,7 +60,8 @@ public class SlimeBossAI : MonoBehaviour
             switch (action)
             {
                 case SlimeAction.Hop:
-                    await slimeBossBehavior.Hop();
+                    int direction = DecideDirection();
+                    await slimeBossBehavior.Hop(direction);
                     break;
                 case SlimeAction.Stomp:
                     await slimeBossBehavior.Stomp();
@@ -59,17 +72,42 @@ public class SlimeBossAI : MonoBehaviour
                 case SlimeAction.Split:
                     await slimeBossBehavior.Split();
                     break;
-
             }
-            await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.thinkingTime), cancellationToken: thinkCts.Token);
+            await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.thinkingTime), cancellationToken: thinkCts.Token).SuppressCancellationThrow();
         }
     }
 
     private SlimeAction DecideAction()
     {
-        List<SlimeAction> candidates = new List<SlimeAction> { SlimeAction.Hop, SlimeAction.Stomp, SlimeAction.Spit, SlimeAction.Split};
-        int n = UnityEngine.Random.Range(0, candidates.Count);
-        return candidates[n];
+        if (hopCount < hopRequiredCount)
+        {
+            hopCount++;
+            return SlimeAction.Hop;
+        }
+        hopCount = 0;
+        hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
+
+        List<SlimeAction> candidates = new List<SlimeAction> { SlimeAction.Stomp, SlimeAction.Spit, SlimeAction.Split };
+
+        candidates.RemoveAll(a => a == lastAction);
+
+        lastAction = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+        return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+    private int DecideDirection()
+    {
+        if(transform.position.x <= leftLimit.position.x)
+        {
+            return 1;
+        }
+        else if(transform.position.x >= rightLimit.position.x)
+        {
+            return -1;
+        }
+        else
+        {
+            return (transform.position.x <= player.position.x) ? 1 : -1;
+        }
     }
     private void Defeat()
     {
