@@ -154,6 +154,11 @@ Transform:
   - {fileID: 1572048395}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &367309288 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
+  m_PrefabInstance: {fileID: 6785528928093362033}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1028722934
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +172,7 @@ GameObject:
   - component: {fileID: 1028722935}
   m_Layer: 0
   m_Name: LeftWall
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -534,7 +539,7 @@ GameObject:
   - component: {fileID: 1955377379}
   m_Layer: 0
   m_Name: RightWall
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -804,17 +809,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2701976699072089834, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 367309288}
     - target: {fileID: 2890186540053519785, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_Name
       value: Slime_Boss
       objectReference: {fileID: 0}
     - target: {fileID: 7630321963697923686, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.31
+      value: 5.54
       objectReference: {fileID: 0}
     - target: {fileID: 7630321963697923686, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.56
+      value: -1.55
       objectReference: {fileID: 0}
     - target: {fileID: 7630321963697923686, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -863,11 +872,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.83
+      value: -5.64
       objectReference: {fileID: 0}
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.74
+      value: -2.24
       objectReference: {fileID: 0}
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.z
@@ -901,14 +910,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3926307984824871563, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
-      propertyPath: m_Constraints
-      value: 4
+    - target: {fileID: 7423224898347822276, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
       objectReference: {fileID: 0}
-    - target: {fileID: 6874206910903092734, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
-      propertyPath: magicEffect
-      value: 
-      objectReference: {fileID: 1423613846433506649, guid: 2a0813c87b88d6341a010d0bf8121c07, type: 3}
     - target: {fileID: 8240542659888756429, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_Name
       value: Player
