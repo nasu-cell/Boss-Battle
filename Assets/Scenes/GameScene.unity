@@ -170,6 +170,7 @@ GameObject:
   - component: {fileID: 196644448}
   - component: {fileID: 196644447}
   - component: {fileID: 196644451}
+  - component: {fileID: 196644452}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -315,7 +316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
   playerController: {fileID: 196644449}
   animator: {fileID: 196644443}
-  spriteRenderer: {fileID: 0}
+  spriteRenderer: {fileID: 196644444}
   rb: {fileID: 196644447}
 --- !u!114 &196644449
 MonoBehaviour:
@@ -330,7 +331,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   playerData: {fileID: 11400000, guid: 1f13dbe013296ab48a403d1e982f98dc, type: 2}
-  rb: {fileID: 0}
+  playerHealth: {fileID: 196644452}
+  rb: {fileID: 196644447}
 --- !u!114 &196644450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -390,6 +392,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.2968419, y: 2.4998496}
   m_EdgeRadius: 0
+--- !u!114 &196644452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196644442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09cb9c72c50d5044ade650f853d784d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  playerData: {fileID: 11400000, guid: 1f13dbe013296ab48a403d1e982f98dc, type: 2}
+  playerController: {fileID: 196644449}
+  hp: 50
 --- !u!1 &1028722934
 GameObject:
   m_ObjectHideFlags: 0

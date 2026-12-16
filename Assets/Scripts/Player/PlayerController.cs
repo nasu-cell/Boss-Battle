@@ -5,13 +5,17 @@ using System.Threading;
 
 public class PlayerController : MonoBehaviour
 {
-    public enum State {Normal, Attack, Magic, Dodge, Hurt }
+    public enum State {Normal, Attack, Magic, Dodge, Hurt, Dead}
 
     public event Action<string> OnPlayAction;
     public event Action OnActionEnd;
 
     [SerializeField]
     private PlayerData playerData;
+
+    [SerializeField]
+    private PlayerHealth playerHealth;
+
     [SerializeField]
     private Rigidbody2D rb;
     private State state = State.Normal;
@@ -28,16 +32,24 @@ public class PlayerController : MonoBehaviour
     public bool IsGround => isGround;
     public bool IsDodge => isDodge;
     public bool IsInvincible => isInvincible;
+    public bool CanTakeDamage => !isInvincible && (state != State.Dodge) && (state != State.Dead);
+    public bool IsDead => (state == State.Dead);
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    private void OnEnable()
     {
-       
+        playerHealth.OnHurt += HurtEvent;
+        playerHealth.OnDefeat += DefeatEvent;
+    }
+    private void OnDisable()
+    {
+        playerHealth.OnHurt -= HurtEvent;
+        playerHealth.OnDefeat -= DefeatEvent;
     }
 
     // Update is called once per frame
     void Update()
     {
+
         if(state == State.Normal)
         {
             rb.linearVelocityX = move * playerData.moveSpeed;
@@ -46,7 +58,7 @@ public class PlayerController : MonoBehaviour
     public void Move(float move, int direction)
     {
         this.move = move;
-        if(direction == 0)
+        if(direction == 0 || state == State.Dead)
         {
             return;
         }
@@ -57,7 +69,7 @@ public class PlayerController : MonoBehaviour
     }
     public void Jump()
     {
-        if (!isGround)
+        if (!isGround || state == State.Dead)
         {
             return;
         }
@@ -118,7 +130,7 @@ public class PlayerController : MonoBehaviour
     }
     public async UniTask Dodge()
     {
-        if (state != State.Normal || IsDodge)
+        if (state != State.Normal || isDodge)
         {
             return;
         }
@@ -181,6 +193,16 @@ public class PlayerController : MonoBehaviour
         
         isInvincible = false;
 
+    }
+    private void HurtEvent()
+    {
+        Hurt().Forget();
+    }
+    private void DefeatEvent()
+    {
+        actionCts = CtsReset(actionCts);
+        state = State.Dead;
+        rb.linearVelocityX = 0f;
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)
     {
