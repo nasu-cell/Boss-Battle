@@ -32,6 +32,15 @@ public class SlimeBossBehavior : MonoBehaviour
     private Transform spitPoint;
 
     [SerializeField]
+    private GameObject miniSlime;
+
+    [SerializeField]
+    private Transform splitPoint1;
+
+    [SerializeField]
+    private Transform splitPoint2;
+
+    [SerializeField]
     private Rigidbody2D rb;
     private State state = State.Normal;
     private bool isGround = true;
@@ -201,6 +210,39 @@ public class SlimeBossBehavior : MonoBehaviour
         }
 
         canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.spitWaitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        state = State.Normal;
+        OnActionEnd?.Invoke();
+    }
+    public async UniTask Split()
+    {
+        if(state != State.Normal || !isGround)
+        {
+            return;
+        }
+
+        actionCts = CtsReset(actionCts);
+
+        OnPlayAction?.Invoke("Boss_SplitCharge");
+        state = State.Split;
+        bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.splitChargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        OnPlayAction?.Invoke("Boss_SplitRelease");
+        MiniSlimeBehavior miniSlime1 = Instantiate(miniSlime, splitPoint1.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
+        MiniSlimeBehavior miniSlime2 = Instantiate(miniSlime, splitPoint2.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
+        miniSlime1.SetTarget(player);
+        miniSlime2.SetTarget(player);
+        canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.splitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
         {

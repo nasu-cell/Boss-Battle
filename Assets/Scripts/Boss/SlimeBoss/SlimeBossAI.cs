@@ -57,6 +57,7 @@ public class SlimeBossAI : MonoBehaviour
                     await slimeBossBehavior.Spit();
                     break;
                 case SlimeAction.Split:
+                    await slimeBossBehavior.Split();
                     break;
 
             }
@@ -66,7 +67,7 @@ public class SlimeBossAI : MonoBehaviour
 
     private SlimeAction DecideAction()
     {
-        List<SlimeAction> candidates = new List<SlimeAction> { SlimeAction.Hop, SlimeAction.Stomp, SlimeAction.Spit};
+        List<SlimeAction> candidates = new List<SlimeAction> { SlimeAction.Hop, SlimeAction.Stomp, SlimeAction.Spit, SlimeAction.Split};
         int n = UnityEngine.Random.Range(0, candidates.Count);
         return candidates[n];
     }

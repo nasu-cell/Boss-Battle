@@ -6,12 +6,10 @@ public class SlimeBossData : ScriptableObject
     [Header("基本情報")]
     public float gravity = 1f;
     public float damage;
+    public float maxHP = 100;
 
     [Header("AI")]
     public float thinkingTime = 1f; //次の行動をするまでの時間
-
-    [Header("HP")]
-    public float maxHP = 100;
     [Header("移動")]
     public float chargeTime = 0.2f; //ジャンプ前の溜め時間
     public float moveSpeed = 5f; //横移動の速度
@@ -40,10 +38,15 @@ public class SlimeBossData : ScriptableObject
     public float spitDamage;
     public float spitLifeSpan;
 
+    [Header("分裂")]
+    public float splitChargeTime;
+    public int splitCount;
+    public float splitTime;
+
     [Header("被ダメージ")]
     public float flashTime = 0.1f;         //色が変わる時間
 
-    [Header("撃墜")]
+    [Header("死亡")]
     public float firstTime;
     public float lastTime;
 }
