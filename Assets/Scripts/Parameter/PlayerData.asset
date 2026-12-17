@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   maxHP: 100
   moveSpeed: 5
-  jumpPower: 8
+  jumpPower: 6
   attackTime: 0.5
   attackDamage: 10
   magicChargeTime: 0.4
@@ -25,9 +25,9 @@ MonoBehaviour:
   lifeSpan: 3
   effectOffset: {x: 1, y: 0, z: 0}
   dodgeTime: 0.5
-  dodgeSpeed: 12
-  dodgeCooldown: 0.8
+  dodgeSpeed: 14
+  dodgeCooldown: 1
   hurtSpeed: 5
   hurtTime: 0.4
   invincibleTime: 1
-  deadTime: 0
+  deadTime: 1
