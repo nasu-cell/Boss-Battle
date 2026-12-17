@@ -17,6 +17,12 @@ public class MiniSlimeBehavior : MonoBehaviour
     private MiniSlimeHealth health;
 
     [SerializeField]
+    private AudioSource seSource;
+
+    [SerializeField]
+    private AudioClip seClip;
+    
+    [SerializeField]
     private Rigidbody2D rb;
     private State state = State.Normal;
     private bool isGround = true;
@@ -73,6 +79,7 @@ public class MiniSlimeBehavior : MonoBehaviour
         rb.linearVelocityY = UnityEngine.Random.Range(data.minSpeedY, data.maxSpeedY);
         isGround = false;
         OnPlayAction?.Invoke("Mini_Rise");
+        seSource.PlayOneShot(seClip);
         canceled = await UniTask.WaitUntil(() => isGround, cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)

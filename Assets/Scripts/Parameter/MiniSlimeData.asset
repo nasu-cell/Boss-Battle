@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29001b33ef8cdfe4a9cbf8c43c22149a, type: 3}
   m_Name: MiniSlimeData
   m_EditorClassIdentifier: Assembly-CSharp::MiniSlimeData
-  damage: 5
+  damage: 10
   maxHP: 10
   interval: 0.5
   minSpeedX: 1

@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public enum State {Normal, Attack, Magic, Dodge, Hurt, Dead}
 
     public event Action<string> OnPlayAction;
+    public event Action<string> OnMovement;
     public event Action OnActionEnd;
 
     [SerializeField]
@@ -78,6 +79,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         rb.linearVelocityY = playerData.jumpPower;
+        OnMovement?.Invoke("Jump");
         isGround = false;
     }
     public async UniTask Attack()
@@ -91,6 +93,7 @@ public class PlayerController : MonoBehaviour
 
         state = State.Attack;
         OnPlayAction?.Invoke("Player_Attack");
+        OnMovement?.Invoke("Attack");
         rb.linearVelocityX = 0;
 
         bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.attackTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
@@ -128,6 +131,7 @@ public class PlayerController : MonoBehaviour
         }
 
         OnPlayAction?.Invoke("Player_MagicRelease");
+        OnMovement?.Invoke("Magic");
         MagicBullet magicBullet = Instantiate(bullet, magicSpawnPoint.position, transform.rotation).GetComponent<MagicBullet>();
         magicBullet.SetMove(playerData, facing);
         MagicCoolTime().Forget();
@@ -167,6 +171,7 @@ public class PlayerController : MonoBehaviour
         gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
         isDodge = true;
         OnPlayAction?.Invoke("Player_Dodge");
+        OnMovement?.Invoke("Dodge");
         rb.linearVelocityX = facing * playerData.dodgeSpeed;
 
         bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.dodgeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
@@ -235,6 +240,7 @@ public class PlayerController : MonoBehaviour
 
         state = State.Dead;
         gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
+        isInvincible = false;
         OnPlayAction?.Invoke("Player_Defeat0");
         rb.linearVelocityX = 0f;
 
@@ -265,6 +271,7 @@ public class PlayerController : MonoBehaviour
     {
         gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
         state = State.Dodge;
+        isInvincible = false;
         OnActionEnd?.Invoke();
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)

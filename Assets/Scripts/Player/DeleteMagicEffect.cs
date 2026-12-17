@@ -2,16 +2,15 @@ using UnityEngine;
 
 public class DeleteMagicEffect : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField]
+    private AudioSource seSource;
+
+    [SerializeField]
+    private AudioClip seClip;
+
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        seSource.PlayOneShot(seClip);
     }
     public void DestroySelf()
     {

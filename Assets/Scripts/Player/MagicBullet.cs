@@ -6,6 +6,7 @@ public class MagicBullet : MonoBehaviour
     private Rigidbody2D rb;
     private float moveSpeed;
     private int direction;
+
     [SerializeField]
     private GameObject magicEffect;
     private void Awake()
