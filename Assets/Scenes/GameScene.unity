@@ -1805,7 +1805,7 @@ MonoBehaviour:
   bossHealth: {fileID: 712862556}
   uiManager: {fileID: 600011660}
   audioManager: {fileID: 666356412}
-  beforeResultTime: 1
+  beforeResultTime: 2
 --- !u!4 &1569623394
 Transform:
   m_ObjectHideFlags: 0
@@ -3124,6 +3124,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 1569623393}
+    - target: {fileID: 7423224898347822276, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b4a6955d8e8b53a44b5032a88fd63be6, type: 3}
     - target: {fileID: 8240542659888756429, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_Name
       value: Player
