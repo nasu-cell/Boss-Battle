@@ -8,7 +8,7 @@ public class MiniSlimeBehavior : MonoBehaviour
     public enum State {Normal, Dead}
     public event Action<string> OnPlayAction;
     public event Action OnActionEnd;
-    public event Action OnMinusCount;
+    public event Action<MiniSlimeBehavior> OnMinusCount;
 
     [SerializeField]
     private MiniSlimeData data;
@@ -104,9 +104,14 @@ public class MiniSlimeBehavior : MonoBehaviour
         rb.linearVelocityY = 0;
 
         OnPlayAction?.Invoke("Mini_Defeat");
-        OnMinusCount?.Invoke();
+        OnMinusCount?.Invoke(this);
         await UniTask.Delay(TimeSpan.FromSeconds(data.deadTime), cancellationToken: actionCts.Token);
         Destroy(gameObject);
+    }
+
+    public void StopThinking()
+    {
+        thinkCts?.Cancel();
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)
     {

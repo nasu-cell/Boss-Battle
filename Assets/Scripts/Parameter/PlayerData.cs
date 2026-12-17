@@ -32,4 +32,7 @@ public class PlayerData : ScriptableObject
     public float hurtSpeed = 3f; //攻撃を受けた時ののけぞり速度
     public float hurtTime = 0.4f;         // のけぞって動けない時間
     public float invincibleTime = 1.0f;   // そのあと無敵の時間
+
+    [Header("死亡")]
+    public float deadTime;
 }

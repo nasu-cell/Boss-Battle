@@ -54,6 +54,5 @@ public class SlimeBossData : ScriptableObject
     public float flashTime = 0.1f;         //色が変わる時間
 
     [Header("死亡")]
-    public float firstTime;
-    public float lastTime;
+    public float deadTime;
 }

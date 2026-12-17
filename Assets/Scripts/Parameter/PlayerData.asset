@@ -30,3 +30,5 @@ MonoBehaviour:
   hurtSpeed: 3
   hurtTime: 0.4
   invincibleTime: 1
+  firstTime: 1
+  lastTime: 1

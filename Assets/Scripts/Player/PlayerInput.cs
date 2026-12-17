@@ -4,6 +4,9 @@ using Cysharp.Threading.Tasks;
 public class PlayerInput : MonoBehaviour
 {
     [SerializeField]
+    GameManager gameManager;
+
+    [SerializeField]
     private PlayerController playerController;
     private GameInput input;
     private float move;
@@ -31,6 +34,12 @@ public class PlayerInput : MonoBehaviour
     }
     void Update()
     {
+        if (!gameManager.IsPlaying)
+        {
+            playerController.Move(0, 0);
+            return;
+        }
+
         move = input.GamePlay.Move.ReadValue<float>();
         direction = (move > 0.1f) ? 1 : (move < -0.1f) ? -1 : 0;
 
