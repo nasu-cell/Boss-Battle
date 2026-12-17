@@ -10,6 +10,12 @@ public class SlimeBossData : ScriptableObject
 
     [Header("AI")]
     public float thinkingTime = 1f; //次の行動をするまでの時間
+    public float thinkingTime2; //後半戦の行動までの時間
+    public int minHopCount;
+    public int maxHopCount;
+    public float judgeDistance;
+    public float judgeHP; //ボスの行動を早める境界線
+
     [Header("移動")]
     public float chargeTime = 0.2f; //ジャンプ前の溜め時間
     public float moveSpeed = 5f; //横移動の速度
@@ -42,6 +48,7 @@ public class SlimeBossData : ScriptableObject
     public float splitChargeTime;
     public int splitCount;
     public float splitTime;
+    public int miniMaxCount;
 
     [Header("被ダメージ")]
     public float flashTime = 0.1f;         //色が変わる時間

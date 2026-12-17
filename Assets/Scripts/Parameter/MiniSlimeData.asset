@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: MiniSlimeData
   m_EditorClassIdentifier: Assembly-CSharp::MiniSlimeData
   damage: 5
-  maxHP: 20
-  interval: 0
-  moveSpeed: 5
-  jumpPower: 5
+  maxHP: 10
+  interval: 0.5
+  minSpeedX: 1
+  maxSpeedX: 5
+  minSpeedY: 1
+  maxSpeedY: 5
   chargeTime: 0.3
   flashTime: 0.1
   deadTime: 0.2

@@ -19,13 +19,14 @@ MonoBehaviour:
   attackDamage: 10
   magicChargeTime: 0.4
   magicReleaseTime: 0.25
+  magicCooldown: 1
   bulletSpeed: 8
   bulletDamage: 5
   lifeSpan: 3
   effectOffset: {x: 1, y: 0, z: 0}
-  dodgeTime: 0.3
+  dodgeTime: 0.5
   dodgeSpeed: 12
-  dodgeCooldown: 0.5
+  dodgeCooldown: 0.8
   hurtSpeed: 3
   hurtTime: 0.4
   invincibleTime: 1

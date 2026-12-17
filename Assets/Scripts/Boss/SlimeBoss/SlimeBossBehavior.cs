@@ -45,6 +45,8 @@ public class SlimeBossBehavior : MonoBehaviour
     private State state = State.Normal;
     private bool isGround = true;
     private CancellationTokenSource actionCts;
+    private int miniSlimeCount = 0;
+    public int MiniSlimeCount => miniSlimeCount;
     private void OnEnable()
     {
         health.OnDefeat += DefeatAction;
@@ -54,7 +56,7 @@ public class SlimeBossBehavior : MonoBehaviour
     {
         health.OnDefeat -= DefeatAction;
     }
-    public async UniTask Hop()
+    public async UniTask Hop(int direction)
     {
         if (state != State.Normal || !isGround)
         {
@@ -64,7 +66,6 @@ public class SlimeBossBehavior : MonoBehaviour
         actionCts = CtsReset(actionCts);
 
         state = State.Move;
-        int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
         transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
 
         OnPlayAction?.Invoke("Boss_Hop");
@@ -184,11 +185,11 @@ public class SlimeBossBehavior : MonoBehaviour
         actionCts = CtsReset(actionCts);
 
         state = State.Spit;
-        int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
-        transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
         bool canceled;
         for (int i = 0; i < slimeBossData.spitCount; i++)
         {
+            int direction = transform.position.x <= player.transform.position.x ? 1 : -1;
+            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
             OnPlayAction?.Invoke("Boss_SpitCharge");
             canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.spitChargeTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
@@ -240,8 +241,11 @@ public class SlimeBossBehavior : MonoBehaviour
         OnPlayAction?.Invoke("Boss_SplitRelease");
         MiniSlimeBehavior miniSlime1 = Instantiate(miniSlime, splitPoint1.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
         MiniSlimeBehavior miniSlime2 = Instantiate(miniSlime, splitPoint2.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
+        miniSlime1.OnMinusCount += MiniMinusCount;
+        miniSlime2.OnMinusCount += MiniMinusCount;
         miniSlime1.SetTarget(player);
         miniSlime2.SetTarget(player);
+        miniSlimeCount += 2;
         canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.splitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -251,6 +255,10 @@ public class SlimeBossBehavior : MonoBehaviour
 
         state = State.Normal;
         OnActionEnd?.Invoke();
+    }
+    private void MiniMinusCount()
+    {
+        miniSlimeCount -= 1;
     }
     public void DefeatAction()
     {

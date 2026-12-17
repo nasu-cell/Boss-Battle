@@ -17,6 +17,7 @@ public class PlayerData : ScriptableObject
     [Header("魔法")]
     public float magicChargeTime = 0.4f;  // ため
     public float magicReleaseTime = 0.25f;   // 放ったあとの硬直
+    public float magicCooldown;
     public float bulletSpeed = 8f; //魔法の速度
     public float bulletDamage = 5f; //魔法のダメージ
     public float lifeSpan = 3f; // 魔法の持続時間
