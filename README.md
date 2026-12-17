@@ -61,7 +61,7 @@
 
 ### ブラウザでプレイ
 
-UnityRoomでデモ版を公開しています：[こちらからプレイ](https://unityroom.com/games/boss-battle)
+unityroomでデモ版を公開しています：[こちらからプレイ](https://unityroom.com/games/boss-battle)
 
 ### プレイ動画
 
