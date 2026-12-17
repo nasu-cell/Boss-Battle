@@ -18,6 +18,7 @@ public class SlimeBossHealth : MonoBehaviour, IDamageable
     {
         bossHP = slimeBossData.maxHP;
     }
+
     public void TakeDamage(float damage)
     {
         if (isDefeated)

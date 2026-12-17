@@ -38,29 +38,22 @@ public class PlayerController : MonoBehaviour
     private CancellationTokenSource dodgeCts;
     private CancellationTokenSource hurtCts;
     private bool isInvincible = false;
-
     public float MoveSpeed => move;
     public bool IsGround => isGround;
     public bool IsDodge => isDodge;
     public bool IsInvincible => isInvincible;
     public bool CanTakeDamage => !isInvincible && (state != State.Dodge) && (state != State.Dead);
-    public bool IsDead => (state == State.Dead);
 
     private void OnEnable()
     {
         playerHealth.OnHurt += HurtEvent;
-        playerHealth.OnDefeat += DefeatEvent;
     }
     private void OnDisable()
     {
         playerHealth.OnHurt -= HurtEvent;
-        playerHealth.OnDefeat -= DefeatEvent;
     }
-
-    // Update is called once per frame
     void Update()
     {
-
         if(state == State.Normal)
         {
             rb.linearVelocityX = move * playerData.moveSpeed;
@@ -200,7 +193,7 @@ public class PlayerController : MonoBehaviour
     }
     public async UniTask Hurt()
     {
-        if (state == State.Dodge || isInvincible)
+        if (state == State.Dodge || state == State.Dead || isInvincible)
         {
             return;
         }
@@ -231,6 +224,29 @@ public class PlayerController : MonoBehaviour
         isInvincible = false;
 
     }
+    public async UniTask Defeat()
+    {
+        if(state == State.Dead)
+        {
+            return;
+        }
+
+        actionCts = CtsReset(actionCts);
+
+        state = State.Dead;
+        gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
+        OnPlayAction?.Invoke("Player_Defeat0");
+        rb.linearVelocityX = 0f;
+
+        bool canceled = await UniTask.Delay(TimeSpan.FromSeconds(playerData.deadTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
+
+        if (canceled)
+        {
+            return;
+        }
+
+        OnPlayAction?.Invoke("Player_Defeat1");
+    }
     public void AttackStartEvent()
     {
         swordHitBox.enabled = true;
@@ -244,11 +260,12 @@ public class PlayerController : MonoBehaviour
     {
         Hurt().Forget();
     }
-    private void DefeatEvent()
+
+    public void Invincible()
     {
-        actionCts = CtsReset(actionCts);
-        state = State.Dead;
-        rb.linearVelocityX = 0f;
+        gameObject.layer = LayerMask.NameToLayer("PlayerDodge");
+        state = State.Dodge;
+        OnActionEnd?.Invoke();
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)
     {

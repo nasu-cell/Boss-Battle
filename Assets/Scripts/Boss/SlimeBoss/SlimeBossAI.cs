@@ -8,6 +8,9 @@ public class SlimeBossAI : MonoBehaviour
     private enum SlimeAction {Hop, Stomp, Split, Spit}
 
     [SerializeField]
+    private GameManager gameManager;
+
+    [SerializeField]
     private Transform player;
 
     [SerializeField]
@@ -34,22 +37,13 @@ public class SlimeBossAI : MonoBehaviour
     void Start()
     {
         hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
-        Think().Forget();
-    }
-    private void OnEnable()
-    {
-        health.OnDefeat += Defeat;
-    }
-    private void OnDisable()
-    {
-        health.OnDefeat -= Defeat;
     }
     private void OnDestroy()
     {
         thinkCts?.Cancel();
         thinkCts?.Dispose();
     }
-    private async UniTask Think()
+    public async UniTask Think()
     {
         thinkCts?.Cancel();
         thinkCts?.Dispose();
@@ -74,8 +68,8 @@ public class SlimeBossAI : MonoBehaviour
                     await slimeBossBehavior.Split();
                     break;
             }
-            float interval = (health.BossHP <= slimeBossData.maxHP / 2) ? slimeBossData.thinkingTime / 2 : slimeBossData.thinkingTime;
-            await UniTask.Delay(TimeSpan.FromSeconds(interval), cancellationToken: thinkCts.Token).SuppressCancellationThrow();
+            float interval = (health.BossHP > slimeBossData.judgeHP) ? slimeBossData.thinkingTime : slimeBossData.thinkingTime2;
+            await UniTask.Delay(TimeSpan.FromSeconds(interval), cancellationToken: thinkCts.Token);
         }
     }
 
@@ -86,12 +80,13 @@ public class SlimeBossAI : MonoBehaviour
             hopCount++;
             return SlimeAction.Hop;
         }
+
         hopCount = 0;
         hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
 
         isNear = Mathf.Abs(transform.position.x - player.position.x) <= slimeBossData.judgeDistance;
-        float stompNum = isNear ? 2 : 2;
-        float spitNum = isNear ? 3 : 1;
+        float stompNum = isNear ? 1 : 2;
+        float spitNum = isNear ? 1 : 1;
         float splitNum = isNear ? 1 : 1;
 
         switch (lastAction)
@@ -147,9 +142,15 @@ public class SlimeBossAI : MonoBehaviour
             return (transform.position.x <= player.position.x) ? 1 : -1;
         }
     }
-    private void Defeat()
+    public void GameClear()
     {
         thinkCts?.Cancel();
+        slimeBossBehavior.Defeat().Forget();
+    }
+    public void GameOver()
+    {
+        thinkCts?.Cancel();
+        slimeBossBehavior.StopMiniSlimes();
     }
 
 }

@@ -66,7 +66,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.31, y: -1.56, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5174972232291629420}
@@ -169,6 +169,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 838a54c1ae20de94bac49841006c1266, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeBossAI
+  gameManager: {fileID: 0}
+  player: {fileID: 0}
+  leftLimit: {fileID: 0}
+  rightLimit: {fileID: 0}
   slimeBossData: {fileID: 11400000, guid: a519cc79713af01479c22b555d5bba96, type: 2}
   slimeBossBehavior: {fileID: 2701976699072089834}
   health: {fileID: 4364093753500325090}

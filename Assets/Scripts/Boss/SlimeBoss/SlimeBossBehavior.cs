@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
@@ -45,17 +46,8 @@ public class SlimeBossBehavior : MonoBehaviour
     private State state = State.Normal;
     private bool isGround = true;
     private CancellationTokenSource actionCts;
-    private int miniSlimeCount = 0;
-    public int MiniSlimeCount => miniSlimeCount;
-    private void OnEnable()
-    {
-        health.OnDefeat += DefeatAction;
-    }
-
-    private void OnDisable()
-    {
-        health.OnDefeat -= DefeatAction;
-    }
+    private List<MiniSlimeBehavior> miniSlimes = new List<MiniSlimeBehavior>();
+    public int MiniSlimeCount => miniSlimes.Count;
     public async UniTask Hop(int direction)
     {
         if (state != State.Normal || !isGround)
@@ -245,7 +237,8 @@ public class SlimeBossBehavior : MonoBehaviour
         miniSlime2.OnMinusCount += MiniMinusCount;
         miniSlime1.SetTarget(player);
         miniSlime2.SetTarget(player);
-        miniSlimeCount += 2;
+        miniSlimes.Add(miniSlime1);
+        miniSlimes.Add(miniSlime2);
         canceled = await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.splitTime), cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -256,15 +249,10 @@ public class SlimeBossBehavior : MonoBehaviour
         state = State.Normal;
         OnActionEnd?.Invoke();
     }
-    private void MiniMinusCount()
+    private void MiniMinusCount(MiniSlimeBehavior miniSlime)
     {
-        miniSlimeCount -= 1;
+        miniSlimes.Remove(miniSlime);
     }
-    public void DefeatAction()
-    {
-        Defeat().Forget();
-    }
-
     public async UniTask Defeat()
     {
         if (state == State.Defeat)
@@ -276,13 +264,25 @@ public class SlimeBossBehavior : MonoBehaviour
 
         state = State.Defeat;
         rb.linearVelocityX = 0;
-        rb.linearVelocityY = 0;
+        rb.gravityScale = slimeBossData.gravity;
+
+        foreach(var miniSlime in miniSlimes)
+        {
+            Destroy(miniSlime.gameObject);
+        }
+        miniSlimes.Clear();
 
         OnPlayAction?.Invoke("Boss_Defeat0");
-        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.firstTime), cancellationToken: actionCts.Token);
+        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.deadTime), cancellationToken: actionCts.Token);
         OnPlayAction?.Invoke("Boss_Defeat1");
-        await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.lastTime), cancellationToken: actionCts.Token);
+    }
 
+    public void StopMiniSlimes()
+    {
+        foreach(var miniSlime in miniSlimes)
+        {
+            miniSlime.StopThinking();
+        }
     }
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)
     {

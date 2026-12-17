@@ -16,9 +16,11 @@ MonoBehaviour:
   damage: 10
   maxHP: 150
   thinkingTime: 1
+  thinkingTime2: 0.5
   minHopCount: 2
   maxHopCount: 3
-  judgeDistance: 0
+  judgeDistance: 4
+  judgeHP: 75
   chargeTime: 0.3
   moveSpeed: 5
   jumpPower: 5
@@ -44,6 +46,6 @@ MonoBehaviour:
   splitChargeTime: 0.5
   splitCount: 2
   splitTime: 0.2
+  miniMaxCount: 4
   flashTime: 0.1
-  firstTime: 1
-  lastTime: 1
+  deadTime: 1
