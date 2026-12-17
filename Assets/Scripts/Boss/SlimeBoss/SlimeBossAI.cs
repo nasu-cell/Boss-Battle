@@ -29,6 +29,7 @@ public class SlimeBossAI : MonoBehaviour
     private int hopRequiredCount;
     private SlimeAction lastAction;
     private SlimeAction action;
+    private bool isNear;
 
     void Start()
     {
@@ -73,7 +74,8 @@ public class SlimeBossAI : MonoBehaviour
                     await slimeBossBehavior.Split();
                     break;
             }
-            await UniTask.Delay(TimeSpan.FromSeconds(slimeBossData.thinkingTime), cancellationToken: thinkCts.Token).SuppressCancellationThrow();
+            float interval = (health.BossHP <= slimeBossData.maxHP / 2) ? slimeBossData.thinkingTime / 2 : slimeBossData.thinkingTime;
+            await UniTask.Delay(TimeSpan.FromSeconds(interval), cancellationToken: thinkCts.Token).SuppressCancellationThrow();
         }
     }
 
@@ -87,12 +89,48 @@ public class SlimeBossAI : MonoBehaviour
         hopCount = 0;
         hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
 
-        List<SlimeAction> candidates = new List<SlimeAction> { SlimeAction.Stomp, SlimeAction.Spit, SlimeAction.Split };
+        isNear = Mathf.Abs(transform.position.x - player.position.x) <= slimeBossData.judgeDistance;
+        float stompNum = isNear ? 2 : 2;
+        float spitNum = isNear ? 3 : 1;
+        float splitNum = isNear ? 1 : 1;
 
-        candidates.RemoveAll(a => a == lastAction);
+        switch (lastAction)
+        {
+            case SlimeAction.Stomp:
+                stompNum = 0f;
+                break;
 
-        lastAction = candidates[UnityEngine.Random.Range(0, candidates.Count)];
-        return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            case SlimeAction.Spit:
+                spitNum = 0f;
+                break;
+            case SlimeAction.Split:
+                splitNum = 0f;
+                break;
+        }
+
+        if(slimeBossBehavior.MiniSlimeCount >= slimeBossData.miniMaxCount)
+        {
+            splitNum = 0f;
+        }
+
+        float actionNum = stompNum + spitNum + splitNum;
+        float n = UnityEngine.Random.Range(0f, actionNum);
+
+        if(n < stompNum)
+        {
+            lastAction = SlimeAction.Stomp;
+            return SlimeAction.Stomp;
+        }
+        else if(n - stompNum < spitNum)
+        {
+            lastAction = SlimeAction.Spit;
+            return SlimeAction.Spit;
+        }
+        else
+        {
+            lastAction = SlimeAction.Split;
+            return SlimeAction.Split;
+        }
     }
     private int DecideDirection()
     {
