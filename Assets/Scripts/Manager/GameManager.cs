@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public event Action<string> OnGameEnd;
+
     [SerializeField]
     private PlayerController playerController;
 
@@ -21,6 +23,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private UIManager uiManager;
+
+    [SerializeField]
+    private AudioManager audioManager;
     private CancellationTokenSource countCts;
     private CancellationTokenSource gameCts;
 
@@ -81,6 +86,8 @@ public class GameManager : MonoBehaviour
         playerController.Invincible();
         await UniTask.Delay(TimeSpan.FromSeconds(beforeResultTime), cancellationToken: gameCts.Token);
         uiManager.ShowResult(true);
+        OnGameEnd?.Invoke("GameClear");
+        audioManager.StopBGM();
     }
     private async UniTask GameOver()
     {
@@ -94,6 +101,8 @@ public class GameManager : MonoBehaviour
         slimeBossAI.GameOver();
         await UniTask.Delay(TimeSpan.FromSeconds(beforeResultTime), cancellationToken: gameCts.Token);
         uiManager.ShowResult(false);
+        OnGameEnd?.Invoke("GameOver");
+        audioManager.StopBGM();
     }
 
     private CancellationTokenSource CtsReset(CancellationTokenSource cts)

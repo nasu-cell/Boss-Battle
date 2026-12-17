@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class SwordHitBox : MonoBehaviour
 {
+    public event Action OnHit;
+
     [SerializeField]
     private PlayerData playerData;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,6 +23,7 @@ public class SwordHitBox : MonoBehaviour
         if(collision.TryGetComponent(out IDamageable damageable))
         {
             damageable.TakeDamage(playerData.attackDamage);
+            OnHit?.Invoke();
         }
     }
 }

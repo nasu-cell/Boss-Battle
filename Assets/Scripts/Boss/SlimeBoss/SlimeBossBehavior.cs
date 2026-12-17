@@ -9,6 +9,7 @@ public class SlimeBossBehavior : MonoBehaviour
 {
     public enum State { Normal, Move, Stomp, Spit, Split, Hurt, Defeat }
     public event Action<string> OnPlayAction;
+    public event Action<string> OnMovement;
     public event Action OnActionEnd;
 
     [SerializeField]
@@ -72,6 +73,7 @@ public class SlimeBossBehavior : MonoBehaviour
         rb.linearVelocityY = slimeBossData.jumpPower;
         isGround = false;
         OnPlayAction?.Invoke("Boss_Rise");
+        OnMovement?.Invoke("Rise");
         canceled = await UniTask.WaitUntil(() => rb.linearVelocityY <= 0, cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -122,6 +124,7 @@ public class SlimeBossBehavior : MonoBehaviour
         rb.linearVelocityY = slimeBossData.stompUpSpeed;
         isGround = false;
         OnPlayAction?.Invoke("Boss_Rise");
+        OnMovement?.Invoke("Rise");
         canceled = await UniTask.WaitUntil(() => rb.linearVelocityY <= 0, cancellationToken: actionCts.Token).SuppressCancellationThrow();
 
         if (canceled)
@@ -152,6 +155,7 @@ public class SlimeBossBehavior : MonoBehaviour
 
         rb.linearVelocityY = 0;
         OnPlayAction?.Invoke("Boss_StompLand");
+        OnMovement?.Invoke("Land");
         Shockwave leftShockwave = Instantiate(shockwaveObject, leftShockwavePoint.position, shockwaveObject.transform.rotation).GetComponent<Shockwave>();
         Shockwave rightShockwave = Instantiate(shockwaveObject, rightShockwavePoint.position, shockwaveObject.transform.rotation).GetComponent<Shockwave>();
         leftShockwave.SetStatus(slimeBossData.shockwaveSpeed, -transform.localScale.x, slimeBossData.shockwaveDamage, slimeBossData.shockwaveLifeSpan);
@@ -191,6 +195,7 @@ public class SlimeBossBehavior : MonoBehaviour
             }
 
             OnPlayAction?.Invoke("Boss_SpitShot");
+            OnMovement?.Invoke("Spit");
             float speedX = UnityEngine.Random.Range(slimeBossData.spitMinSpeedX, slimeBossData.spitMaxSpeedX);
             float speedY = UnityEngine.Random.Range(slimeBossData.spitMinSpeedY, slimeBossData.spitMaxSpeedY);
             SpitBullet spitBullet = Instantiate(spitBulletObject, spitPoint.position, spitBulletObject.transform.rotation).GetComponent<SpitBullet>();
@@ -231,6 +236,7 @@ public class SlimeBossBehavior : MonoBehaviour
         }
 
         OnPlayAction?.Invoke("Boss_SplitRelease");
+        OnMovement?.Invoke("Split");
         MiniSlimeBehavior miniSlime1 = Instantiate(miniSlime, splitPoint1.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
         MiniSlimeBehavior miniSlime2 = Instantiate(miniSlime, splitPoint2.position, miniSlime.transform.rotation).GetComponent<MiniSlimeBehavior>();
         miniSlime1.OnMinusCount += MiniMinusCount;

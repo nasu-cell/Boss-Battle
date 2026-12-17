@@ -15,6 +15,12 @@ public class SlimeBossData : ScriptableObject
     public int maxHopCount;
     public float judgeDistance;
     public float judgeHP; //ボスの行動を早める境界線
+    public float stompNumNear;
+    public float stompNumFar;
+    public float spitNumNear;
+    public float spitNumFar;
+    public float splitNumNear;
+    public float splitNumFar;
 
     [Header("移動")]
     public float chargeTime = 0.2f; //ジャンプ前の溜め時間

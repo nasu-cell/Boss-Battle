@@ -85,9 +85,9 @@ public class SlimeBossAI : MonoBehaviour
         hopRequiredCount = UnityEngine.Random.Range(slimeBossData.minHopCount, slimeBossData.maxHopCount + 1);
 
         isNear = Mathf.Abs(transform.position.x - player.position.x) <= slimeBossData.judgeDistance;
-        float stompNum = isNear ? 1 : 2;
-        float spitNum = isNear ? 1 : 1;
-        float splitNum = isNear ? 1 : 1;
+        float stompNum = isNear ? slimeBossData.stompNumNear : slimeBossData.stompNumFar;
+        float spitNum = isNear ? slimeBossData.spitNumNear : slimeBossData.spitNumFar;
+        float splitNum = isNear ? slimeBossData.splitNumNear : slimeBossData.splitNumFar;
 
         switch (lastAction)
         {

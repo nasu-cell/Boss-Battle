@@ -2,15 +2,35 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [SerializeField]
+    private AudioSource bgmSource;
+
+    [SerializeField]
+    private AudioSource seSource;
+
+    [SerializeField]
+    private AudioClip sceneBGM;
+
     void Start()
     {
-        
+        PlayBGM(sceneBGM);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void PlayBGM(AudioClip bgmClip)
     {
-        
+        bgmSource.clip = bgmClip;
+        bgmSource.Play();
     }
+
+    public void StopBGM()
+    {
+        bgmSource.Stop();
+    }
+
+    public void PlaySE(AudioClip seClip)
+    {
+        seSource.PlayOneShot(seClip);
+    }
+
 }
