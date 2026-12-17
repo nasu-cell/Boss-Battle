@@ -15,8 +15,8 @@ MonoBehaviour:
   damage: 10
   maxHP: 10
   interval: 0.5
-  minSpeedX: 1
-  maxSpeedX: 5
+  minSpeedX: 5
+  maxSpeedX: 8
   minSpeedY: 1
   maxSpeedY: 5
   chargeTime: 0.3

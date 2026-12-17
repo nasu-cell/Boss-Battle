@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 23479094}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6, y: 0, z: 0}
+  m_LocalPosition: {x: -5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1035,6 +1035,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bgmSource: {fileID: 666356411}
   seSource: {fileID: 666356410}
+  countBGM: {fileID: 8300000, guid: c5e2a73ad4706440f93bf05df0b465fe, type: 3}
   sceneBGM: {fileID: 8300000, guid: 51a4f1157b7ff1449b5e5cf064d584c7, type: 3}
 --- !u!4 &666356413
 Transform:
@@ -1071,7 +1072,7 @@ MonoBehaviour:
   - name: Attack
     clip: {fileID: 8300000, guid: d46323e22e74e46baa241cbf48c85671, type: 3}
   - name: AttackHit
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 3becec1909f194046945d85ac1077772, type: 3}
   - name: Magic
     clip: {fileID: 8300000, guid: 744a95f62184be9448a4a3650ed9b30c, type: 3}
   - name: Dodge
@@ -1087,7 +1088,7 @@ MonoBehaviour:
   - name: Split
     clip: {fileID: 8300000, guid: da21bc06a4c019447ab5f5a084de8441, type: 3}
   - name: GameClear
-    clip: {fileID: 8300000, guid: b58c90b5a7ef7614bb5ccd9004715a19, type: 3}
+    clip: {fileID: 8300000, guid: 7bd6b897eb5ca4b7d88a205c4a51640c, type: 3}
   - name: GameOver
     clip: {fileID: 8300000, guid: 92712e12083b9d649a910a5d9df9ecc9, type: 3}
   playerController: {fileID: 817249303}
@@ -1174,7 +1175,7 @@ Transform:
   m_GameObject: {fileID: 929817009}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6, y: 0, z: 0}
+  m_LocalPosition: {x: 5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3032,7 +3033,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7630321963697923686, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.5
+      value: -1.73
       objectReference: {fileID: 0}
     - target: {fileID: 7630321963697923686, guid: 6a5395e3eeb100a458706594b10fb84b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3081,11 +3082,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.64
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.5
+      value: -2.56
       objectReference: {fileID: 0}
     - target: {fileID: 677380970949106661, guid: cf2f22d1d3d65b2499210a57313da579, type: 3}
       propertyPath: m_LocalPosition.z

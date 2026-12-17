@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: b58c90b5a7ef7614bb5ccd9004715a19
+guid: 7bd6b897eb5ca4b7d88a205c4a51640c
 labels:
 - Audio
 - Casual
 - Sound
 - SFX
 - Effect
-timeCreated: 1453238763
+timeCreated: 1453238766
 licenseType: Store
 AudioImporter:
   serializedVersion: 6
@@ -26,3 +26,10 @@ AudioImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 54116
+  packageName: FREE Casual Game SFX Pack
+  packageVersion: 1.1
+  assetPath: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-26.wav
+  uploadId: 688818

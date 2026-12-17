@@ -53,6 +53,7 @@ public class GameManager : MonoBehaviour
     {
         countCts = CtsReset(countCts);
 
+        audioManager.PlayCount();
         uiManager.ShowCountdown(3);
         await UniTask.Delay(TimeSpan.FromSeconds(1), cancellationToken: countCts.Token);
         uiManager.ShowCountdown(2);
@@ -60,6 +61,8 @@ public class GameManager : MonoBehaviour
         uiManager.ShowCountdown(1);
         await UniTask.Delay(TimeSpan.FromSeconds(1), cancellationToken: countCts.Token);
         uiManager.ShowCountdown(0);
+        audioManager.StopBGM();
+        audioManager.PlayBGM();
         isPlaying = true;
         slimeBossAI.Think().Forget();
         await UniTask.Delay(TimeSpan.FromSeconds(1), cancellationToken: countCts.Token);

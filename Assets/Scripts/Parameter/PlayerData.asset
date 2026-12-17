@@ -27,8 +27,7 @@ MonoBehaviour:
   dodgeTime: 0.5
   dodgeSpeed: 12
   dodgeCooldown: 0.8
-  hurtSpeed: 3
+  hurtSpeed: 5
   hurtTime: 0.4
   invincibleTime: 1
-  firstTime: 1
-  lastTime: 1
+  deadTime: 0

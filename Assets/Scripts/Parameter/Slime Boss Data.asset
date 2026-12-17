@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Slime Boss Data
   m_EditorClassIdentifier: Assembly-CSharp::SlimeBossData
   gravity: 1
-  damage: 20
+  damage: 15
   maxHP: 200
   thinkingTime: 1
   thinkingTime2: 0.5
-  minHopCount: 2
-  maxHopCount: 4
+  minHopCount: 1
+  maxHopCount: 3
   judgeDistance: 4
   judgeHP: 100
-  stompNumNear: 1
-  stompNumFar: 3
+  stompNumNear: 6
+  stompNumFar: 2
   spitNumNear: 2
-  spitNumFar: 1
+  spitNumFar: 4
   splitNumNear: 2
-  splitNumFar: 2
+  splitNumFar: 4
   chargeTime: 0.3
   moveSpeed: 5
   jumpPower: 5
@@ -48,7 +48,7 @@ MonoBehaviour:
   spitMaxSpeedY: 10
   spitWaitTime: 0.5
   spitDamage: 20
-  spitLifeSpan: 3
+  spitLifeSpan: 5
   splitChargeTime: 0.5
   splitCount: 2
   splitTime: 0.2

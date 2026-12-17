@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
-{
+{ 
 
     [SerializeField]
     private AudioSource bgmSource;
@@ -10,16 +10,27 @@ public class AudioManager : MonoBehaviour
     private AudioSource seSource;
 
     [SerializeField]
+    private AudioClip countBGM;
+
+    [SerializeField]
     private AudioClip sceneBGM;
 
     void Start()
     {
-        PlayBGM(sceneBGM);
+        if(countBGM == null)
+        {
+            PlayBGM();
+        }
     }
 
-    public void PlayBGM(AudioClip bgmClip)
+    public void PlayCount()
     {
-        bgmSource.clip = bgmClip;
+        bgmSource.clip = countBGM;
+        bgmSource.Play();
+    }
+    public void PlayBGM()
+    {
+        bgmSource.clip = sceneBGM;
         bgmSource.Play();
     }
 
