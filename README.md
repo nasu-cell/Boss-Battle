@@ -4,7 +4,7 @@
 現在は巨大スライム1体のみの実装でこれから増やしていく予定です。
 剣・魔法・回避を使い分け、跳ね回り・踏みつけ・スライム弾・分裂と攻撃を変えてくるボスを倒します。
 
-> *(代表画像をここに追加)*
+<img src="Images/bossrush-title.png" width="700">
 
 ---
 
@@ -328,8 +328,12 @@ Assets/
 ---
 
 ## スクリーンショット
+<img src="Images/bossrush-1.png" width="700">
+<img src="Images/bossrush-2.png" width="700">
+<img src="Images/bossrush-3.png" width="700">
+<img src="Images/bossrush-4.png" width="700">
+<img src="Images/bossrush-5.png" width="700">
 
-> *(作品の魅力や実装機能が伝わる画像をここに追加)*
 
 ---
 
